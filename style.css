@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #ffffff;
+  color: #111111;
+  line-height: 1.4;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e30613;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  padding-bottom: 32px;
+  border-bottom: 4px solid #111111;
+}
+
+.form {
+  display: flex;
+  margin-top: 32px;
+  border-bottom: 1px solid #111111;
+}
+
+.form:focus-within {
+  border-bottom-color: #e30613;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 18px;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #111111;
+}
+
+input::placeholder {
+  color: #999999;
+}
+
+button {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0 20px;
+  border: none;
+  background: #111111;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: #e30613;
+}
+
+ul {
+  list-style: none;
+  counter-reset: tugas;
+  margin-top: 8px;
+}
+
+li {
+  counter-increment: tugas;
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #dddddd;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+li::before {
+  content: counter(tugas, decimal-leading-zero);
+  min-width: 24px;
+  padding-top: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e30613;
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 48px;
+  }
+}
