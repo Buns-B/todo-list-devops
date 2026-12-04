@@ -27,9 +27,70 @@ function tambahTugas(daftar, data) {
   return daftar.concat(bersihkanTugas(data));
 }
 
+// Mengubah daftar tugas menjadi teks agar bisa disimpan
+function ubahKeTeks(daftar) {
+  return JSON.stringify(daftar);
+}
+
+// Mengubah teks tersimpan menjadi daftar tugas.
+// Kalau datanya kosong, rusak, atau salah bentuk, hasilnya daftar kosong
+function bacaDaftar(teks) {
+  if (typeof teks !== "string" || teks === "") {
+    return [];
+  }
+
+  let data;
+  try {
+    data = JSON.parse(teks);
+  } catch (e) {
+    return [];
+  }
+
+  if (!Array.isArray(data)) {
+    return [];
+  }
+
+  const hasil = [];
+  data.forEach(function (item) {
+    if (item === null || typeof item !== "object") {
+      return;
+    }
+    if (typeof item.teks !== "string" || item.teks.trim() === "") {
+      return;
+    }
+    hasil.push({
+      teks: item.teks.trim(),
+      mulai: typeof item.mulai === "string" ? item.mulai : "",
+      selesai: typeof item.selesai === "string" ? item.selesai : "",
+      deskripsi: typeof item.deskripsi === "string" ? item.deskripsi.trim() : "",
+    });
+  });
+  return hasil;
+}
+
 // Bagian ini hanya jalan di browser, karena butuh halaman web
 if (typeof document !== "undefined") {
-  let tugas = [];
+  const KUNCI = "todo-list-tugas";
+
+  // Menyimpan daftar ke penyimpanan browser
+  function simpanKeBrowser(daftar) {
+    try {
+      localStorage.setItem(KUNCI, ubahKeTeks(daftar));
+    } catch (e) {
+      // Kalau browser menolak menyimpan, aplikasi tetap jalan tanpa penyimpanan
+    }
+  }
+
+  // Membaca daftar dari penyimpanan browser
+  function muatDariBrowser() {
+    try {
+      return bacaDaftar(localStorage.getItem(KUNCI));
+    } catch (e) {
+      return [];
+    }
+  }
+
+  let tugas = muatDariBrowser();
 
   const inputTeks = document.getElementById("inputTugas");
   const inputMulai = document.getElementById("inputMulai");
@@ -86,7 +147,7 @@ if (typeof document !== "undefined") {
     });
   }
 
-  // Saat tombol diklik: periksa data, lalu tambah dan tampilkan
+  // Saat tombol diklik: periksa data, lalu tambah, simpan, dan tampilkan
   tombol.addEventListener("click", function () {
     const data = {
       teks: inputTeks.value,
@@ -102,15 +163,19 @@ if (typeof document !== "undefined") {
     }
 
     tugas = tambahTugas(tugas, data);
+    simpanKeBrowser(tugas);
     inputTeks.value = "";
     inputMulai.value = "";
     inputSelesai.value = "";
     inputDeskripsi.value = "";
     tampilkan();
   });
+
+  // Saat halaman dibuka, tampilkan tugas yang tersimpan
+  tampilkan();
 }
 
 // Agar fungsi bisa dipakai oleh file tes
 if (typeof module !== "undefined") {
-  module.exports = { tambahTugas, validasiTugas };
+  module.exports = { tambahTugas, validasiTugas, ubahKeTeks, bacaDaftar };
 }
