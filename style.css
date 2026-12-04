@@ -37,37 +37,71 @@ h1 {
 
 .form {
   display: flex;
+  flex-direction: column;
+  gap: 20px;
   margin-top: 32px;
-  border-bottom: 1px solid #111111;
 }
 
-.form:focus-within {
-  border-bottom-color: #e30613;
+.baris-jam {
+  display: flex;
+  gap: 24px;
 }
 
-input {
+.kolom {
   flex: 1;
-  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.kolom-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+input,
+textarea {
+  width: 100%;
   font: inherit;
   font-size: 18px;
   padding: 12px 0;
   border: none;
+  border-bottom: 1px solid #111111;
+  border-radius: 0;
   outline: none;
   background: transparent;
   color: #111111;
 }
 
-input::placeholder {
+input:focus,
+textarea:focus {
+  border-bottom-color: #e30613;
+}
+
+textarea {
+  resize: vertical;
+}
+
+::placeholder {
   color: #999999;
 }
 
+.pesan-error {
+  min-height: 1.4em;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e30613;
+}
+
 button {
+  width: 100%;
   font: inherit;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 0 20px;
+  padding: 16px 20px;
   border: none;
   background: #111111;
   color: #ffffff;
@@ -82,7 +116,7 @@ button:focus-visible {
 ul {
   list-style: none;
   counter-reset: tugas;
-  margin-top: 8px;
+  margin-top: 32px;
 }
 
 li {
@@ -91,7 +125,6 @@ li {
   gap: 16px;
   padding: 16px 0;
   border-bottom: 1px solid #dddddd;
-  font-size: 18px;
   overflow-wrap: anywhere;
 }
 
@@ -102,6 +135,31 @@ li::before {
   font-size: 12px;
   font-weight: 700;
   color: #e30613;
+}
+
+.isi {
+  flex: 1;
+  min-width: 0;
+}
+
+.judul {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.jam {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.deskripsi {
+  margin-top: 6px;
+  font-size: 16px;
+  color: #555555;
+  white-space: pre-wrap;
 }
 
 @media (max-width: 480px) {
