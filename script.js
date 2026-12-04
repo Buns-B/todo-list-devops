@@ -8,13 +8,19 @@ function bersihkanTugas(data) {
   };
 }
 
+// Memeriksa apakah tugas selesai di hari berikutnya.
+// Contoh: mulai 23:00, selesai 06:00. Jam selesai lebih awal berarti besok pagi
+function lintasHari(data) {
+  return data.mulai !== "" && data.selesai !== "" && data.selesai < data.mulai;
+}
+
 // Memeriksa data tugas. Hasilnya pesan kesalahan, atau "" kalau data valid
 function validasiTugas(data) {
   if (data.teks.trim() === "") {
     return "Nama tugas tidak boleh kosong.";
   }
-  if (data.mulai !== "" && data.selesai !== "" && data.selesai <= data.mulai) {
-    return "Jam selesai harus setelah jam mulai.";
+  if (data.mulai !== "" && data.selesai !== "" && data.selesai === data.mulai) {
+    return "Jam selesai tidak boleh sama dengan jam mulai.";
   }
   return "";
 }
@@ -100,10 +106,11 @@ if (typeof document !== "undefined") {
   const pesanError = document.getElementById("pesanError");
   const daftarElemen = document.getElementById("daftarTugas");
 
-  // Membuat tulisan jam, misalnya "08:00 – 09:30"
+  // Membuat tulisan jam, misalnya "08:00 – 09:30" atau "23:00 – 06:00 (+1 hari)"
   function formatJam(t) {
     if (t.mulai !== "" && t.selesai !== "") {
-      return t.mulai + " – " + t.selesai;
+      const teksJam = t.mulai + " – " + t.selesai;
+      return lintasHari(t) ? teksJam + " (+1 hari)" : teksJam;
     }
     if (t.mulai !== "") {
       return "Mulai " + t.mulai;
@@ -177,5 +184,5 @@ if (typeof document !== "undefined") {
 
 // Agar fungsi bisa dipakai oleh file tes
 if (typeof module !== "undefined") {
-  module.exports = { tambahTugas, validasiTugas, ubahKeTeks, bacaDaftar };
+  module.exports = { tambahTugas, validasiTugas, lintasHari, ubahKeTeks, bacaDaftar };
 }
