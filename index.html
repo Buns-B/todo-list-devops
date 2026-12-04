@@ -12,7 +12,22 @@
     <h1>To-Do<br>List.</h1>
 
     <div class="form">
-      <input type="text" id="inputTugas" placeholder="Tulis tugas baru...">
+      <input type="text" id="inputTugas" aria-label="Nama tugas" placeholder="Tulis tugas baru...">
+
+      <div class="baris-jam">
+        <label class="kolom">
+          <span class="kolom-label">Jam mulai</span>
+          <input type="time" id="inputMulai">
+        </label>
+        <label class="kolom">
+          <span class="kolom-label">Jam selesai</span>
+          <input type="time" id="inputSelesai">
+        </label>
+      </div>
+
+      <textarea id="inputDeskripsi" rows="3" aria-label="Deskripsi tugas" placeholder="Deskripsi: apa yang ingin dikerjakan? (boleh dikosongkan)"></textarea>
+
+      <p id="pesanError" class="pesan-error" role="alert"></p>
       <button id="tombolTambah">Tambah</button>
     </div>
 
