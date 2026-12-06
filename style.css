@@ -225,3 +225,74 @@ li.tuntas .centang {
     font-size: 48px;
   }
 }
+
+/* Tombol hapus */
+.tombol-hapus {
+  flex: none;
+  align-self: flex-start;
+  width: auto;
+  margin-top: 4px;
+  padding: 2px 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  color: #111111;
+  border-bottom: 2px solid transparent;
+}
+
+.tombol-hapus:hover,
+.tombol-hapus:focus-visible {
+  background: transparent;
+  color: #e30613;
+  border-bottom-color: #e30613;
+}
+
+.tombol-hapus:disabled {
+  cursor: default;
+}
+
+/* Animasi saat tugas dihapus: geser dan pudar, lalu baris menyusut */
+@keyframes hilang {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+    height: var(--tinggi);
+  }
+  50% {
+    opacity: 0;
+    transform: translateX(40px);
+    height: var(--tinggi);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(40px);
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom-width: 0;
+  }
+}
+
+@keyframes pudar {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+li.menghapus {
+  overflow: hidden;
+  pointer-events: none;
+  animation: hilang 0.6s ease forwards;
+}
+
+/* Kalau pengguna meminta gerakan dikurangi: hanya memudar, tanpa geseran */
+@media (prefers-reduced-motion: reduce) {
+  li.menghapus {
+    animation: pudar 0.25s ease forwards;
+  }
+}
