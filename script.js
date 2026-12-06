@@ -25,12 +25,37 @@ function validasiTugas(data) {
   return "";
 }
 
+// Mencari id untuk tugas baru: id terbesar yang ada, ditambah 1
+function idBerikutnya(daftar) {
+  let terbesar = 0;
+  daftar.forEach(function (t) {
+    if (t.id > terbesar) {
+      terbesar = t.id;
+    }
+  });
+  return terbesar + 1;
+}
+
 // Menambah tugas ke daftar, hanya kalau datanya valid
 function tambahTugas(daftar, data) {
   if (validasiTugas(data) !== "") {
     return daftar;
   }
-  return daftar.concat(bersihkanTugas(data));
+  const tugasBaru = Object.assign({ id: idBerikutnya(daftar) }, bersihkanTugas(data), {
+    tuntas: false,
+  });
+  return daftar.concat(tugasBaru);
+}
+
+// Membalik status satu tugas (belum tuntas <-> tuntas) berdasarkan id.
+// Tugas lain tidak berubah, dan daftar aslinya tidak diubah
+function ubahStatus(daftar, id) {
+  return daftar.map(function (t) {
+    if (t.id === id) {
+      return Object.assign({}, t, { tuntas: !t.tuntas });
+    }
+    return t;
+  });
 }
 
 // Mengubah daftar tugas menjadi teks agar bisa disimpan
@@ -56,6 +81,7 @@ function bacaDaftar(teks) {
     return [];
   }
 
+  // Tahap 1: ambil item yang valid dan bersihkan isinya
   const hasil = [];
   data.forEach(function (item) {
     if (item === null || typeof item !== "object") {
@@ -64,13 +90,39 @@ function bacaDaftar(teks) {
     if (typeof item.teks !== "string" || item.teks.trim() === "") {
       return;
     }
+    const idValid = Number.isInteger(item.id) && item.id > 0;
     hasil.push({
+      id: idValid ? item.id : null,
       teks: item.teks.trim(),
       mulai: typeof item.mulai === "string" ? item.mulai : "",
       selesai: typeof item.selesai === "string" ? item.selesai : "",
       deskripsi: typeof item.deskripsi === "string" ? item.deskripsi.trim() : "",
+      tuntas: item.tuntas === true,
     });
   });
+
+  // Tahap 2: pertahankan id yang valid dan tidak ganda, kosongkan sisanya
+  const dipakai = new Set();
+  let terbesar = 0;
+  hasil.forEach(function (t) {
+    if (t.id !== null && !dipakai.has(t.id)) {
+      dipakai.add(t.id);
+      if (t.id > terbesar) {
+        terbesar = t.id;
+      }
+    } else {
+      t.id = null;
+    }
+  });
+
+  // Tahap 3: beri id baru untuk item yang belum punya
+  hasil.forEach(function (t) {
+    if (t.id === null) {
+      terbesar += 1;
+      t.id = terbesar;
+    }
+  });
+
   return hasil;
 }
 
@@ -126,6 +178,22 @@ if (typeof document !== "undefined") {
     daftarElemen.innerHTML = "";
     tugas.forEach(function (t) {
       const li = document.createElement("li");
+      if (t.tuntas) {
+        li.className = "tuntas";
+      }
+
+      const centang = document.createElement("input");
+      centang.type = "checkbox";
+      centang.className = "centang";
+      centang.checked = t.tuntas;
+      centang.setAttribute("aria-label", "Tandai selesai: " + t.teks);
+      centang.addEventListener("change", function () {
+        tugas = ubahStatus(tugas, t.id);
+        simpanKeBrowser(tugas);
+        tampilkan();
+      });
+      li.appendChild(centang);
+
       const isi = document.createElement("div");
       isi.className = "isi";
 
@@ -184,5 +252,12 @@ if (typeof document !== "undefined") {
 
 // Agar fungsi bisa dipakai oleh file tes
 if (typeof module !== "undefined") {
-  module.exports = { tambahTugas, validasiTugas, lintasHari, ubahKeTeks, bacaDaftar };
+  module.exports = {
+    tambahTugas,
+    validasiTugas,
+    lintasHari,
+    ubahStatus,
+    ubahKeTeks,
+    bacaDaftar,
+  };
 }
