@@ -296,3 +296,93 @@ li.menghapus {
     animation: pudar 0.25s ease forwards;
   }
 }
+
+
+/* Mode edit */
+.label-edit {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e30613;
+}
+
+.label-edit[hidden],
+.tombol-batal[hidden] {
+  display: none;
+}
+
+.baris-tombol {
+  display: flex;
+  gap: 12px;
+}
+
+.baris-tombol button {
+  width: auto;
+}
+
+#tombolTambah {
+  flex: 1;
+}
+
+.tombol-batal {
+  flex: none;
+  padding: 14px 24px;
+  background: #ffffff;
+  color: #111111;
+  border: 2px solid #111111;
+}
+
+.tombol-batal:hover,
+.tombol-batal:focus-visible {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+/* Tombol Edit dan Hapus di sisi kanan tugas */
+.aksi {
+  flex: none;
+  display: flex;
+  gap: 16px;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.aksi button {
+  margin-top: 0;
+}
+
+.tombol-edit {
+  flex: none;
+  width: auto;
+  padding: 2px 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  color: #111111;
+  border-bottom: 2px solid transparent;
+}
+
+.tombol-edit:hover,
+.tombol-edit:focus-visible {
+  background: transparent;
+  color: #111111;
+  border-bottom-color: #111111;
+}
+
+/* Tugas yang sedang diedit: garis merah di tepi kiri */
+li.diedit {
+  padding-left: 12px;
+  box-shadow: inset 4px 0 0 #e30613;
+}
+
+@media (max-width: 480px) {
+  .aksi {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+}
