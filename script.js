@@ -58,6 +58,14 @@ function ubahStatus(daftar, id) {
   });
 }
 
+// Menghapus satu tugas berdasarkan id.
+// Tugas lain tidak berubah, dan daftar aslinya tidak diubah
+function hapusTugas(daftar, id) {
+  return daftar.filter(function (t) {
+    return t.id !== id;
+  });
+}
+
 // Mengubah daftar tugas menjadi teks agar bisa disimpan
 function ubahKeTeks(daftar) {
   return JSON.stringify(daftar);
@@ -173,6 +181,26 @@ if (typeof document !== "undefined") {
     return "";
   }
 
+    // Menghilangkan satu baris dari halaman dengan animasi.
+  // Data sudah dihapus lebih dulu, ini hanya urusan tampilan
+  function hilangkanBaris(li) {
+    let sudah = false;
+    function bereskan() {
+      if (sudah) {
+        return;
+      }
+      sudah = true;
+      li.remove();
+    }
+
+    // Ukur tinggi baris dulu supaya animasi menyusutnya mulus
+    li.style.setProperty("--tinggi", li.offsetHeight + "px");
+    li.classList.add("menghapus");
+    li.addEventListener("animationend", bereskan);
+    // Pengaman: kalau animasi tidak berjalan, baris tetap dibuang
+    setTimeout(bereskan, 800);
+  }
+
   // Menampilkan semua tugas di halaman
   function tampilkan() {
     daftarElemen.innerHTML = "";
@@ -218,6 +246,20 @@ if (typeof document !== "undefined") {
       }
 
       li.appendChild(isi);
+
+      const hapus = document.createElement("button");
+      hapus.type = "button";
+      hapus.className = "tombol-hapus";
+      hapus.textContent = "Hapus";
+      hapus.setAttribute("aria-label", "Hapus tugas: " + t.teks);
+      hapus.addEventListener("click", function () {
+        tugas = hapusTugas(tugas, t.id);
+        simpanKeBrowser(tugas);
+        hapus.disabled = true;
+        hilangkanBaris(li);
+      });
+      li.appendChild(hapus);
+
       daftarElemen.appendChild(li);
     });
   }
@@ -257,6 +299,7 @@ if (typeof module !== "undefined") {
     validasiTugas,
     lintasHari,
     ubahStatus,
+    hapusTugas,
     ubahKeTeks,
     bacaDaftar,
   };
