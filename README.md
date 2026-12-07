@@ -19,11 +19,10 @@ Aplikasi To-Do List berbasis web dengan tampilan bergaya Swiss minimalis. Proyek
 |---|---|---|
 | 1 | Muhammad Fadhlur Rahman | F5212520046 |
 | 2 | Aura Qadriandhara | F5212520053 |
-| 3 | Muhammad Rizky Al Ghifari | F5212520055 |
-| 4 | Muh. Fikri Fachrezzi | F5212520056 |
-| 5 | Sri Sucianti | F5212520062 |
-| 6 | Dewa Anugrah Caesar | F5212520067 |
-| 7 | Bayu Wasista | F5212520075 |
+| 3 | Muh. Fikri Fachrezzi | F5212520056 |
+| 4 | Sri Sucianti | F5212520062 |
+| 5 | Dewa Anugrah Caesar | F5212520067 |
+| 6 | Bayu Wasista | F5212520075 |
 
 ## Fitur
 
